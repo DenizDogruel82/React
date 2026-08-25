@@ -1,24 +1,23 @@
-import logo from './logo.svg';
-import './App.css';
+import React from "react";
+import Tasklist from  "./components/Tasklists"
+import { BrowserRouter as Router,Routes,Route } from "react-router-dom";
+import TaskDetails from "./components/TaskDetails"
+import { TaskProvider } from "./TaskContext";
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+<TaskProvider>
+     <Router>
+      <Routes>
+       <Route path="/" element={<Tasklist/>}>
+
+        </Route>
+         <Route path="/TaskDetails/:taskId" element={<TaskDetails/>}> 
+
+        </Route>
+      </Routes>
+     </Router>
+</TaskProvider>
   );
 }
 
